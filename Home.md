@@ -1,4 +1,4 @@
-# Water Monitoring System (WMS)
+# Water Monitoring System (WMS)(V2)
 > **Solución IoT de Bajo Costo para la Resiliencia Hídrica ante el Fenómeno de El Niño**
 
 ---
