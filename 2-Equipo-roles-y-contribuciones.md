@@ -2,38 +2,31 @@
 
 ---
 
-> ### Sinergia y Filosofía de Trabajo
-> El desarrollo del **Water Monitoring System (WMS)** requirió una convergencia precisa entre planeación estratégica, desarrollo de hardware y gestión operativa. Para cumplir con las estrictas restricciones técnicas, de tiempo y de presupuesto del reto, el equipo operó bajo un enfoque multidisciplinario, donde cada miembro asumió un rol de liderazgo en su área de especialidad, manteniendo un esquema de apoyo cruzado durante las fases de ensamblaje, simulación y validación.
-
----
-
 ## Estructura Organizativa y Perfiles
 
 A continuación, se detalla la estructura organizativa del equipo y las contribuciones específicas de cada ingeniero en la solución alcanzada, asegurando que los roles asignados se alinearan con las habilidades individuales para optimizar los tiempos de desarrollo:
 
+> **[INSERTE AQUÍ: Fotografía clara del equipo trabajando en el laboratorio o ensamblando el prototipo físico]**
+
 ### David Jasub Sastre Arias | *Líder de Proyecto y Arquitectura de Sistemas*
-Encargado de la visión macro del proyecto, la orquestación del equipo y del aseguramiento de la calidad técnica. Su enfoque garantizó que el prototipo cumpliera con los estándares académicos y de diseño requeridos.
-* **Planeación y Maquetación:** Estructuración de las fases de desarrollo y diseño conceptual de la arquitectura del WMS.
-* **Resolución de Desafíos:** Lideró la reestructuración del prototipo físico para garantizar un diseño mucho más móvil, portátil y compacto. Asimismo, resolvió las inconsistencias de modelado asegurando que toda la documentación técnica siguiera de manera estricta el estándar de diseño UML.
-* **Gestión y Articulación:** Asumió la compleja tarea de coordinar los esfuerzos del equipo, sincronizando las fases de desarrollo para mantener el proyecto dentro del cronograma establecido.
+* **Gestión y Articulación:** Coordinó el cronograma general del equipo, la formalización de reuniones y el cumplimiento de las fechas de entrega.
+* **Planeación y Maquetación:** Estructuró las fases de desarrollo y el diseño conceptual de la arquitectura del WMS.
+* **Resolución de Desafíos:** Lideró la reestructuración del prototipo físico para garantizar un diseño móvil y compacto. Resolvió inconsistencias de modelado, asegurando que la documentación técnica siguiera estrictamente el estándar de diseño UML.
 
 ### Elioth Thomas Gomez Morales | *Ingeniero de Hardware e Integración de IA*
-Responsable de la materialización física del sistema, el diseño circuital y la optimización de los procesos mediante herramientas de simulación.
-* **Construcción y Alambrado:** Lideró el diseño, conexionado y ensamblaje de la arquitectura física del prototipo, resolviendo problemas complejos de distribución de pines y cableado para evitar ruidos electromagnéticos.
-* **Simulación y Logística:** Diseñó e implementó las simulaciones electrónicas previas necesarias para el proyecto, asegurando el correcto funcionamiento virtual antes del montaje. Adicionalmente, resolvió dificultades críticas en la adquisición de componentes difíciles de conseguir en el mercado local.
-* **Soporte de Integración:** Apoyó de forma directa en el acoplamiento conjunto de las lógicas de sensado con los actuadores de alerta locales.
+* **Construcción y Cableado:** Lideró el diseño, conexionado y ensamblaje de la arquitectura física del prototipo. Apoyó en la reconstrucción y verificación de funcionamiento del WMS, resolviendo problemas de distribución de pines para evitar ruidos electromagnéticos.
+* **Simulación y Logística:** Diseñó e implementó las simulaciones electrónicas previas utilizando Proteus, asegurando el correcto funcionamiento virtual antes del montaje físico. 
+* **Soporte de Integración:** Apoyó de forma directa en el acoplamiento de las lógicas de sensado con los actuadores de alerta locales.
 
 ### Andres Felipe Suarez Banoy | *Ingeniero de Operaciones y Logística*
-El motor operativo del equipo. Su gestión aseguró que los recursos físicos e intelectuales estuvieran disponibles de manera oportuna, superando limitaciones logísticas de tiempo.
-* **Adquisición de Materiales:** Gestionó la búsqueda, validación y compra de los componentes electrónicos necesarios, garantizando que el hardware cumpliera con la premisa de "bajo costo".
-* **Documentación y Wiki:** Asumió el reto de estructurar y redactar gran parte de la documentación técnica en la Wiki, superando los desafíos de tiempo y garantizando una presentación impecable.
-* **Construcción y Tareas Transversales:** Participó activamente en el ensamblaje físico del dispositivo, la ejecución de pruebas preliminares de componentes y la resolución de contingencias operativas.
+* **Adquisición de Materiales:** Gestionó la búsqueda y compra de los componentes electrónicos necesarios.
+* **Documentación y Tareas Operativas:** Asumió la redacción y estructuración final de la Wiki, además de brindar soporte en tareas operativas transversales y en el ensamblaje físico del dispositivo.
 
 ---
 
 ## Matriz de Responsabilidades y Ejecución
 
-Para ilustrar de forma clara cómo el equipo distribuyó equitativamente la carga de trabajo durante el ciclo de vida de este segundo corte, se presenta la siguiente matriz de responsabilidades:
+Para ilustrar de forma clara cómo el equipo distribuyó la carga de trabajo durante el ciclo de vida de este segundo corte, se presenta la siguiente matriz de responsabilidades:
 
 | Fase del Proyecto | Líder Principal | Soporte Secundario |
 | :--- | :--- | :--- |
@@ -49,12 +42,9 @@ Para ilustrar de forma clara cómo el equipo distribuyó equitativamente la carg
 
 ## Uso Declarativo de Inteligencia Artificial
 
-En este proyecto, todos los integrantes del equipo utilizamos de manera abierta y complementaria herramientas de Inteligencia Artificial Generativa (tales como Gemini, ChatGPT y Claude). Estas tecnologías se emplearon de forma estratégica para tareas específicas de soporte:
-* Corrección ortográfica, gramatical y estilo de la documentación técnica.
-* Generación de imágenes referenciales para el diseño y prototipado del hardware.
-* Sesiones de lluvia de ideas para resolver cuellos de botella en la distribución de pines.
+En este proyecto, las tecnologías de Inteligencia Artificial generativa se utilizaron estrictamente para tareas de soporte, tales como: corrección ortográfica, generación de imágenes referenciales y sesiones de lluvia de ideas para resolver atascos técnicos. El uso de estas herramientas se limitó a potenciar el flujo de trabajo. El contenido escrito, las decisiones de ingeniería, el código fuente y la arquitectura general del sistema son de autoría exclusiva de los integrantes del equipo. 
 
-Es importante destacar que el contenido escrito, las decisiones de ingeniería, el código fuente y la arquitectura general del sistema son de autoría exclusiva de los integrantes del equipo. El uso de la IA se limitó a potenciar el flujo de trabajo y optimizar los entregables.
+*Nota: La declaración detallada sobre el uso, validación y aplicación técnica de las herramientas de Inteligencia Artificial se encuentra documentada rigurosamente en la [Página 9: Uso de inteligencia artificial](9-Uso-de-inteligencia-artificial).*
 
 ---
 
@@ -65,20 +55,7 @@ Para garantizar la transparencia y la trazabilidad de los aportes individuales, 
 > **[Consultar el Registro de Reuniones y Control de Aportes](10-Referencias-y-anexos)**
 
 ---
-*Nota: La declaración detallada sobre el uso, validación y aplicación técnica de las herramientas de Inteligencia Artificial se encuentra documentada rigurosamente en la [Página 9: Uso de inteligencia artificial](9-Uso-de-inteligencia-artificial).*
-
-## Checklist de Verificación de Requisitos
-
-*Utilice esta lista de control en la Wiki para auditar el cumplimiento del contenido de esta sección:*
-
-- [ ] ¿Confirmamos con cada integrante que los nombres completos, roles y responsabilidades que aparecen aquí son correctos?
-- [ ] ¿Cómo distribuimos específicamente adquisición, fusión, servidor, pruebas y documentación?
-- [ ] ¿Qué evidencia concreta aportamos entre todos, como código, diagramas, mediciones, compras o pruebas?
-- [ ] ¿Qué decisiones o dificultades resolvió cada persona y dónde mostramos su contribución?
-- [ ] ¿Qué reuniones realizamos, quién asistió y qué acuerdos quedaron registrados?
-- [ ] ¿Dónde agregaremos el enlace a las actas y qué fechas, asistentes y responsables documenta cada una?
-- [ ] ¿Cómo verificamos que la matriz de responsabilidades coincide con el trabajo realmente realizado?
-- [ ] ¿Quiénes usamos herramientas de IA, para qué tareas y cómo documentaremos esa participación?
-
----
-<p align="center"><i>Universidad de la Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
+<p align="center">
+<img width="80" height="80" alt="Unisabana" src="https://github.com/user-attachments/assets/186f6181-0a11-4848-8912-9008df22ff82" />
+</p>
+<p align="center"><i>Universidad de La Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
