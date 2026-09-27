@@ -17,7 +17,7 @@ Para revisar el histórico y los avances iniciales de este proyecto, puede acced
 
 ## Introducción y Evolución del Prototipo
 
-El Water Monitoring System (WMS) es una solución de hardware y software embebido diseñada para el monitoreo hidrometeorológico continuo. Esta versión del prototipo representa una evolución sustancial respecto al diseño del primer corte. El nuevo enfoque propone una arquitectura de hardware mucho más compacta y plug-and-play, corrigiendo deficiencias mecánicas y optimizando la distribución espacial de los componentes para facilitar su transporte e instalación en campo. A pesar de los cambios físicos, el sistema mantiene intacta su filosofía central: proveer una herramienta comunitaria y gubernamental confiable para medir el estado del agua y prevenir emergencias.
+El Water Monitoring System (WMS) es una solución de hardware y software embebido diseñada para el monitoreo hidrometeorológico continuo. Esta versión del prototipo representa una evolución sustancial respecto al diseño del primer corte. El nuevo enfoque propone una arquitectura de hardware mucho más compacta y plug-and-play, corrigiendo deficiencias mecánicas y optimizando la distribución espacial de los componentes para facilitar su transporte e instalación en campo. A pesar de los cambios físicos, el sistema mantiene intacta su filosofía central: proveer una herramienta  confiable para medir el estado del agua y prevenir emergencias.
 
 ---
 
@@ -26,7 +26,7 @@ El Water Monitoring System (WMS) es una solución de hardware y software embebid
 Para responder a las exigencias del reto, el prototipo integra un conjunto específico de hardware que permite capturar múltiples variables ambientales y procesarlas localmente:
 
 *   **Nivel del Agua:** Medido de forma continua a través del sensor ultrasónico HC-SR04, ideal para depósitos y reservorios.
-*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación técnica fueron previamente sustentadas con el docente.
+*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación técnica fueron previamente revisadas.
 *   **Condiciones Meteorológicas:** El sensor DHT22 se encarga de recopilar temperatura y humedad relativa, mientras que el sensor BMP180 registra la presión atmosférica local.
 *   **Alertas In-Situ:** Un buzzer activo y un LED RGB actúan como sistemas de alarma física inmediata ante niveles críticos de sequía o variaciones térmicas extremas.
 *   **Visualización Local:** Los datos se despliegan directamente en una pantalla LCD 16X2. Mediante un botón físico acoplado al dispositivo, el operador puede alternar entre las diferentes vistas de las variables medidas de forma interactiva.
