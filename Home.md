@@ -1,4 +1,4 @@
-# Water Monitoring System (WMS)
+# Water Monitoring System (WMSV2)
 > **Solución IoT de Bajo Costo para la Resiliencia Hídrica ante el Fenómeno de El Niño**
 
 ---
@@ -11,49 +11,45 @@
 
 ---
 
-Para revisar el histórico y los avances iniciales de este proyecto, puede acceder a la primera fase de desarrollo aquí: [Documentación de la Versión 1 - Primer Corte](1-Contexto-del-reto-y-requisitos).
+## Introducción y Contextualización del Problema
 
----
+El departamento de Cundinamarca y la Sabana de Bogotá atraviesan una situación crítica debido a la intensificación del Fenómeno de El Niño durante el año 2026 [[1]](10-Referencias-y-anexos#ref-1). La disminución severa de las precipitaciones y el aumento anómalo de las temperaturas han provocado un marcado descenso en los niveles de almacenamiento de los reservorios y embalses de la región, incrementando el riesgo de desabastecimiento crónico de agua potable y afectando el equilibrio ecológico [[2]](10-Referencias-y-anexos#ref-2), [[3]](10-Referencias-y-anexos#ref-3). 
 
-## Introducción y Evolución del Prototipo
+Para hacer frente a esta problemática se desarrolló el Water Monitoring System (WMS), una solución de hardware y software diseñada para el monitoreo de los cuerpos de agua en Colombia, con el fin de optimizar la gestión y el cuidado del recurso hídrico. 
 
-El Water Monitoring System (WMS) es una solución de hardware y software embebido diseñada para el monitoreo hidrometeorológico continuo. Esta versión del prototipo representa una evolución sustancial respecto al diseño del primer corte. El nuevo enfoque propone una arquitectura de hardware mucho más compacta y plug-and-play, corrigiendo deficiencias mecánicas y optimizando la distribución espacial de los componentes para facilitar su transporte e instalación en campo. A pesar de los cambios físicos, el sistema mantiene intacta su filosofía central: proveer una herramienta comunitaria y gubernamental confiable para medir el estado del agua y prevenir emergencias.
+Esta versión (V2) representa una mejora estructural respecto a nuestro [prototipo del primer corte](https://github.com/MarshallGomez1103/IoT_Challenge1/wiki). Se propone un enfoque de hardware *plug-and-play*, corrigiendo las deficiencias de ensamblaje y movilidad de la versión anterior, e integrando un *dashboard* de control local. El sistema mantiene su objetivo funcional: medir el estado del agua y alertar sobre niveles críticos y condiciones atmosféricas que aceleren la evaporación, proporcionando métricas de bajo costo y fácil despliegue [[4]](10-Referencias-y-anexos#ref-4). Su valor reside en ofrecer a las comunidades rurales y autoridades locales datos en tiempo real para la toma de decisiones anticipadas sobre racionamiento y protección del recurso.
+
+> **[INSERTE AQUÍ: Fotografía clara y bien iluminada del prototipo físico V2 ensamblado]**
 
 ---
 
 ## Desglose Técnico de Medición y Visualización
 
+> **[INSERTE AQUÍ: Diagrama de bloques de alto nivel de la arquitectura de hardware]**
+
 Para responder a las exigencias del reto, el prototipo integra un conjunto específico de hardware que permite capturar múltiples variables ambientales y procesarlas localmente:
 
 *   **Nivel del Agua:** Medido de forma continua a través del sensor ultrasónico HC-SR04, ideal para depósitos y reservorios.
-*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación técnica fueron previamente sustentadas con el docente.
+*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación seran detalladas mas adelante.
 *   **Condiciones Meteorológicas:** El sensor DHT22 se encarga de recopilar temperatura y humedad relativa, mientras que el sensor BMP180 registra la presión atmosférica local.
 *   **Alertas In-Situ:** Un buzzer activo y un LED RGB actúan como sistemas de alarma física inmediata ante niveles críticos de sequía o variaciones térmicas extremas.
 *   **Visualización Local:** Los datos se despliegan directamente en una pantalla LCD 16X2. Mediante un botón físico acoplado al dispositivo, el operador puede alternar entre las diferentes vistas de las variables medidas de forma interactiva.
 
 ---
 
-## Contextualización y Justificación de la Problemática
+## Implementación del Servidor Web Embebido (ESP32)
 
-El departamento de Cundinamarca y la Sabana de Bogotá atraviesan una situación crítica debido a la intensificación del Fenómeno de El Niño durante el año 2026 [[1]](10-Referencias-y-anexos#ref-1). La disminución severa de las precipitaciones y el aumento anómalo de las temperaturas han provocado un marcado descenso en los niveles de almacenamiento de los reservorios y embalses de la región, incrementando el riesgo de desabastecimiento crónico de agua potable y afectando el equilibrio ecológico [[2]](10-Referencias-y-anexos#ref-2), [[3]](10-Referencias-y-anexos#ref-3). 
+En el primer hito del proyecto, la placa ESP32 operaba únicamente como un nodo de adquisición de datos que mostraba la información de forma local en el módulo LCD. Para esta segunda entrega, el hardware ha sido reconfigurado para actuar como un servidor web embebido independiente. 
 
-Dado que la topografía andina dificulta la monitorización centralizada tradicional, el WMS complementa los esfuerzos gubernamentales proporcionando métricas de bajo costo y fácil despliegue [[4]](10-Referencias-y-anexos#ref-4). El valor de esta solución reside en su capacidad para ofrecer a las comunidades rurales y autoridades locales datos en tiempo real que faciliten la toma de decisiones anticipadas sobre racionamiento y protección del recurso.
-
----
-
-## El Rol del ESP32 y el Salto Tecnológico del Segundo Corte
-
-En el primer hito del proyecto, la placa ESP32 operaba únicamente como un nodo de adquisición de datos que mostraba la información de forma local en el módulo LCD. Para esta segunda entrega, el sistema ha sido potenciado para actuar como un servidor web embebido independiente. 
-
-Ahora, el ESP32 genera su propia red inalámbrica local (Access Point) o se conecta a la WLAN local habilitada por la alcaldía. Al ingresar a esta red, los operadores autorizados pueden acceder a un Dashboard web interactivo. Para garantizar la seguridad de la información, el acceso está protegido mediante una pantalla de Login segura. Desde este panel, es posible monitorear las métricas de manera remota, evaluar el comportamiento del sistema e incluso desactivar las alarmas físicas sin necesidad de realizar una inspección presencial en el punto de medición.
+El ESP32 genera su propia red inalámbrica local (Access Point) o se conecta a la WLAN local habilitada por la alcaldía. Al ingresar a esta red, los operadores autorizados pueden acceder a un *Dashboard* web interactivo. Para garantizar la seguridad de la información, el acceso está protegido mediante una pantalla de autenticación (Login). Desde este panel, es posible monitorear las métricas de manera remota dentro de la cobertura de la red, evaluar el comportamiento del sistema e incluso desactivar las alarmas físicas sin necesidad de realizar una inspección presencial en el punto de medición.
 
 ---
 
 ## Arquitectura de Software y Limitaciones de la Solución
 
-El diseño de software del WMS se estructuró con un enfoque eficiente que evita sobrecargar el microcontrolador. Para capturar la señal de retorno (ECHO) del sensor ultrasónico HC-SR04, implementamos una rutina de servicio de interrupción (ISR) breve que impide el bloqueo del microprocesador. El resto de las variables físicas y el servidor web local se procesan de forma secuencial dentro del bucle principal (`superloop`). Esto asegura una actualización dinámica de las variables en tiempo real sin requerir la creación de tareas o hilos concurrentes adicionales por parte de nuestro equipo.
+El diseño de software del WMS se estructuró para evitar la sobrecarga de procesamiento en el microcontrolador. Para capturar la señal de retorno (ECHO) del sensor ultrasónico HC-SR04, se implementó una Rutina de Servicio de Interrupción (ISR) breve que impide el bloqueo del microprocesador. El resto de las variables físicas y la gestión del servidor web local se procesan de forma secuencial dentro del bucle principal (`superloop`). Esto asegura la actualización de las variables en tiempo real sin requerir la creación de tareas o hilos concurrentes adicionales.
 
-Como principal limitación, el sistema opera bajo un entorno de red local cerrada (WLAN), lo que significa que la visualización y control del Dashboard solo están disponibles para dispositivos conectados a la red Wi-Fi del área de supervisión. El acceso global remoto está actualmente restringido debido a la ausencia de un broker MQTT u otros servicios en la nube para esta fase del proyecto.
+Como limitación principal, el sistema opera exclusivamente bajo un entorno de red local cerrada (WLAN). La visualización y control del *Dashboard* solo están disponibles para dispositivos conectados a la red Wi-Fi del área de supervisión. El acceso global remoto está restringido debido a la ausencia de un broker MQTT u otros servicios en la nube en esta fase del proyecto.
 
 ---
 
@@ -73,22 +69,9 @@ Como principal limitación, el sistema opera bajo un entorno de red local cerrad
 | **08** | **[Retos Presentados y Conclusiones](8-Retos-presentados-y-conclusiones)** | Lecciones aprendidas durante el desarrollo y trabajo futuro. |
 | **09** | **[Uso de Inteligencia Artificial](9-Uso-de-inteligencia-artificial)** | Declaración obligatoria de herramientas de IA, prompts y validación. |
 | **10** | **[Referencias y Anexos](10-Referencias-y-anexos)** | Código fuente documentado, enlaces de interés y bibliografía técnica. |
-
 ---
 
-## Checklist de Verificación de Requisitos
-
-*Este checklist interactivo presenta las preguntas planteadas para evaluar el cumplimiento de los objetivos de la entrega. Puede ser marcado en vivo dentro de la Wiki de GitHub:*
-
-- [ ] ¿Cómo identificamos esta versión del prototipo y qué evidencia muestra su funcionamiento?
-- [ ] ¿Qué variables medimos y dónde las mostramos?
-- [ ] ¿Qué necesidad concreta de Sabana Centro buscamos atender y qué fuentes la respaldan con citas IEEE?
-- [ ] ¿Qué hace ahora el ESP32 que no hacía en el primer corte?
-- [ ] ¿Qué resultado validamos y qué limitaciones conserva nuestro prototipo?
-- [ ] ¿Cuál es nuestro objetivo y qué pruebas mostrarán que lo cumplimos?
-- [ ] ¿Cuál es el enlace al repositorio de código y al video de validación?
-- [ ] ¿Nuestro video dura máximo cinco minutos, se reproduce desde Teams y nos muestra a todos con la cámara encendida?
-- [ ] ¿La arquitectura que presentamos refleja la decisión final de capturar ECHO con una ISR breve y procesar lo demás en el superloop, sin hilos ni tareas creados por el equipo?
-
----
-<p align="center"><i>Universidad de la Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
+<p align="center">
+ <img width="80" height="80" alt="Unisabana" src="https://github.com/user-attachments/assets/3c6d9a65-70ca-4f21-83c9-ff085adb5ca8" />
+</p>
+<p align="center"><i>Universidad de La Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
