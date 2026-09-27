@@ -11,7 +11,7 @@
 
 ---
 
-Para revisar el histórico y los avances iniciales de este proyecto, puede acceder a la primera fase de desarrollo aquí: [Documentación de la Versión 1 - Primer Corte](1-Contexto-del-reto-y-requisitos).
+Para revisar el histórico y los avances iniciales de este proyecto, puede acceder a la primera fase de desarrollo aquí: [Documentación de la Versión 1 - Primer Corte](https://github.com/MarshallGomez1103/IoT_Challenge1).
 
 ---
 
