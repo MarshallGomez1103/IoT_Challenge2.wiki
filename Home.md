@@ -1,4 +1,4 @@
-# Water Monitoring System (WMS)(V2)
+# Water Monitoring System (WMS)
 > **Solución IoT de Bajo Costo para la Resiliencia Hídrica ante el Fenómeno de El Niño**
 
 ---
@@ -11,13 +11,13 @@
 
 ---
 
-Para revisar el histórico y los avances iniciales de este proyecto, puede acceder a la primera fase de desarrollo aquí: [Documentación de la Versión 1 - Primer Corte](https://github.com/MarshallGomez1103/IoT_Challenge1).
+Para revisar el histórico y los avances iniciales de este proyecto, puede acceder a la primera fase de desarrollo aquí: [Documentación de la Versión 1 - Primer Corte](1-Contexto-del-reto-y-requisitos).
 
 ---
 
 ## Introducción y Evolución del Prototipo
 
-El Water Monitoring System (WMS) es una solución de hardware y software embebido diseñada para el monitoreo hidrometeorológico continuo. Esta versión del prototipo representa una evolución sustancial respecto al diseño del primer corte. El nuevo enfoque propone una arquitectura de hardware mucho más compacta y plug-and-play, corrigiendo deficiencias mecánicas y optimizando la distribución espacial de los componentes para facilitar su transporte e instalación en campo. A pesar de los cambios físicos, el sistema mantiene intacta su filosofía central: proveer una herramienta  confiable para medir el estado del agua y prevenir emergencias.
+El Water Monitoring System (WMS) es una solución de hardware y software embebido diseñada para el monitoreo hidrometeorológico continuo. Esta versión del prototipo representa una evolución sustancial respecto al diseño del primer corte. El nuevo enfoque propone una arquitectura de hardware mucho más compacta y plug-and-play, corrigiendo deficiencias mecánicas y optimizando la distribución espacial de los componentes para facilitar su transporte e instalación en campo. A pesar de los cambios físicos, el sistema mantiene intacta su filosofía central: proveer una herramienta comunitaria y gubernamental confiable para medir el estado del agua y prevenir emergencias.
 
 ---
 
@@ -26,7 +26,7 @@ El Water Monitoring System (WMS) es una solución de hardware y software embebid
 Para responder a las exigencias del reto, el prototipo integra un conjunto específico de hardware que permite capturar múltiples variables ambientales y procesarlas localmente:
 
 *   **Nivel del Agua:** Medido de forma continua a través del sensor ultrasónico HC-SR04, ideal para depósitos y reservorios.
-*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación técnica fueron previamente revisadas.
+*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación técnica fueron previamente sustentadas con el docente.
 *   **Condiciones Meteorológicas:** El sensor DHT22 se encarga de recopilar temperatura y humedad relativa, mientras que el sensor BMP180 registra la presión atmosférica local.
 *   **Alertas In-Situ:** Un buzzer activo y un LED RGB actúan como sistemas de alarma física inmediata ante niveles críticos de sequía o variaciones térmicas extremas.
 *   **Visualización Local:** Los datos se despliegan directamente en una pantalla LCD 16X2. Mediante un botón físico acoplado al dispositivo, el operador puede alternar entre las diferentes vistas de las variables medidas de forma interactiva.
@@ -35,9 +35,9 @@ Para responder a las exigencias del reto, el prototipo integra un conjunto espec
 
 ## Contextualización y Justificación de la Problemática
 
-El departamento de Cundinamarca y la Sabana de Bogotá atraviesan una situación crítica debido a la intensificación del Fenómeno de El Niño durante el año 2026 [1]. La disminución severa de las precipitaciones y el aumento anómalo de las temperaturas han provocado un marcado descenso en los niveles de almacenamiento de los reservorios y embalses de la región, incrementando el riesgo de desabastecimiento crónico de agua potable y afectando el equilibrio ecológico [2], [3]. 
+El departamento de Cundinamarca y la Sabana de Bogotá atraviesan una situación crítica debido a la intensificación del Fenómeno de El Niño durante el año 2026 [[1]](10-Referencias-y-anexos#ref-1). La disminución severa de las precipitaciones y el aumento anómalo de las temperaturas han provocado un marcado descenso en los niveles de almacenamiento de los reservorios y embalses de la región, incrementando el riesgo de desabastecimiento crónico de agua potable y afectando el equilibrio ecológico [[2]](10-Referencias-y-anexos#ref-2), [[3]](10-Referencias-y-anexos#ref-3). 
 
-Dado que la topografía andina dificulta la monitorización centralizada tradicional, el WMS complementa los esfuerzos gubernamentales proporcionando métricas de bajo costo y fácil despliegue [4]. El valor de esta solución reside en su capacidad para ofrecer a las comunidades rurales y autoridades locales datos en tiempo real que faciliten la toma de decisiones anticipadas sobre racionamiento y protección del recurso.
+Dado que la topografía andina dificulta la monitorización centralizada tradicional, el WMS complementa los esfuerzos gubernamentales proporcionando métricas de bajo costo y fácil despliegue [[4]](10-Referencias-y-anexos#ref-4). El valor de esta solución reside en su capacidad para ofrecer a las comunidades rurales y autoridades locales datos en tiempo real que faciliten la toma de decisiones anticipadas sobre racionamiento y protección del recurso.
 
 ---
 
@@ -89,15 +89,6 @@ Como principal limitación, el sistema opera bajo un entorno de red local cerrad
 - [ ] ¿Cuál es el enlace al repositorio de código y al video de validación?
 - [ ] ¿Nuestro video dura máximo cinco minutos, se reproduce desde Teams y nos muestra a todos con la cámara encendida?
 - [ ] ¿La arquitectura que presentamos refleja la decisión final de capturar ECHO con una ISR breve y procesar lo demás en el superloop, sin hilos ni tareas creados por el equipo?
-
----
-
-## Referencias
-
-*   [1] Ministerio de Ambiente y Desarrollo Sostenible, "Gobierno confirma inicio del fenómeno de El Niño y alerta sobre su alcance", Minambiente, Bogotá, Colombia, Boletín de Prensa, jun. 2026. Disponible en: [https://www.minambiente.gov.co](https://www.minambiente.gov.co/gobierno-confirma-inicio-del-fenomeno-de-el-nino-y-alerta-sobre-su-alcance/)
-*   [2] El Nuevo Siglo, "Bogotá se blinda ante un nuevo fenómeno de El Niño", El Nuevo Siglo, Bogotá, Colombia, sep. 2026. Disponible en: [https://www.elnuevosiglo.com.co](https://www.elnuevosiglo.com.co/bogota-se-blinda-ante-un-nuevo-fenomeno-de-el-nino)
-*   [3] La Silla Vacía, "El fenómeno del niño 2026: guía para adaptarnos y mitigar sus efectos", La Silla Vacía, Colombia, sep. 2026. Disponible en: [https://www.lasillavacia.com](https://www.lasillavacia.com/el-fenomeno-del-nino-2026)
-*   [4] WWF Colombia, "¿Cómo podemos adaptarnos al fenómeno de El Niño en Colombia?", WWF, Cali, Colombia, ago. 2026. Disponible en: [https://www.wwf.org.co](https://www.wwf.org.co/como-podemos-adaptarnos-al-fenomeno-de-el-nino-en-colombia)
 
 ---
 <p align="center"><i>Universidad de la Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
