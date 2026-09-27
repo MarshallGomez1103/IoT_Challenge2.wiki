@@ -6,11 +6,11 @@
 
 Durante el presente año, el territorio colombiano ha enfrentado uno de los escenarios climáticos más complejos de las últimas décadas debido a la confirmación oficial del inicio del Fenómeno de El Niño [[1]](10-Referencias-y-anexos#ref-1). La escasez de precipitaciones y las anomalías térmicas han desencadenado alertas críticas en múltiples regiones, afectando directamente la seguridad hídrica y la estabilidad de los ecosistemas locales [[2]](10-Referencias-y-anexos#ref-2). 
 
-Según los planes de contingencia y reportes institucionales de la Gobernación de Cundinamarca, la situación en el departamento exige acciones inmediatas [[3]](10-Referencias-y-anexos#ref-3):
+Según los informes institucionales del IDEAM [[5]](10-Referencias-y-anexos#ref-5) y de la Gobernación de Cundinamarca, la situación en el departamento exige acciones inmediatas, cruzando variables atmosféricas y niveles hidráulicos locales [[3]](10-Referencias-y-anexos#ref-3):
 
 | Cifras de la Emergencia | Impacto Territorial |
 | :--- | :--- |
-| **Déficit de Lluvias:** Afectación severa y prolongada en las cuencas altas abastecedoras de Sabana Centro. | **Riesgo Inminente:** 20 municipios de Cundinamarca se encuentran en nivel de riesgo extremo por desabastecimiento hídrico e incendios [[2]](10-Referencias-y-anexos#ref-2). |
+| **Déficit de Lluvias:** Afectación severa y prolongada en las cuencas altas abastecedoras de Sabana Centro [[5]](10-Referencias-y-anexos#ref-5). | **Riesgo Inminente:** 20 municipios de Cundinamarca en nivel de riesgo extremo por desabastecimiento hídrico e incendios según análisis de la CAR [[6]](10-Referencias-y-anexos#ref-6). |
 | **Escenarios de Riesgo:** 16 tipificaciones de riesgo en Bogotá y la Sabana, incluyendo caídas críticas en el nivel de los embalses [[3]](10-Referencias-y-anexos#ref-3). | **Impacto Sistémico:** Amenaza directa al suministro de agua potable comunitaria, la agricultura y la salud pública [[4]](10-Referencias-y-anexos#ref-4). |
 
 ---
@@ -38,15 +38,15 @@ El desarrollo del WMS se rige por tres pilares fundamentales que garantizan su v
 
 ### Origen de los Requisitos y Alcance de la Entrega
 
-Casi la totalidad de las especificaciones y restricciones técnicas de este proyecto se tomaron directamente del enunciado provisto por el Dr. Aranda. No obstante, como equipo decidimos aportar valor agregado y creatividad en el diseño estético de la carcasa, la interfaz del Dashboard web local y la implementación de un Login seguro para la administración del dispositivo.
+Casi la totalidad de las especificaciones y restricciones técnicas de este proyecto se tomaron directamente del enunciado del reto provisto por el docente. No obstante, como equipo decidimos aportar valor agregado y creatividad en el diseño estético de la carcasa, la interfaz del Dashboard web local y la implementación de un Login seguro para la administración del dispositivo.
 
-Para este segundo corte, logramos completar con éxito todo el desarrollo de hardware y la lógica del servidor web local. La única implementación planificada que quedó parcialmente fuera de alcance por cuestiones de tiempo fue el despliegue del modelo de TinyML; sin embargo, esta tarea se reestructuró estratégicamente para ser el núcleo de nuestra entrega en el tercer corte.
+Por iniciativa propia del equipo de desarrollo, planificamos la integración de un modelo de TinyML para análisis predictivo local en el ESP32. Sin embargo, priorizando la estabilidad del servidor web y la lógica concurrente de los sensores en este segundo corte, tomamos la decisión de reprogramar esta ambiciosa funcionalidad como el pilar central del tercer corte, asegurando una implementación robusta y libre de fallos.
 
 ---
 
 ## Conectividad y Adquisición Concurrente de Datos
 
-El diseño del prototipo se enfrenta a limitaciones severas de infraestructura en zonas vulnerables. Para garantizar su funcionamiento, se establecieron decisiones de ingeniería cruciales en materia de comunicación y procesamiento:
+El diseño del prototipo se enfrenta a limitaciones severas de infraestructura en zonas vulnerables. Para garantizar su funcionamiento, se establecieron decisiones de ingeniería basadas en arquitecturas de comunicación y modularidad de IoT industrial [[7]](10-Referencias-y-anexos#ref-7):
 
 ### Simulación de la WLAN Autorizada
 
@@ -61,7 +61,7 @@ Con el fin de evitar el uso de funciones bloqueantes como `pulseIn()` (que deten
 1. El pin de TRIGGER del sensor se activa con un pulso rápido de 10 microsegundos generado en el ciclo secuencial del `superloop`.
 2. Al iniciar la señal de retorno en el pin de ECHO, la transición a estado alto (RISING) dispara la Rutina de Servicio de Interrupción (ISR), donde únicamente registramos el tiempo inicial mediante la función `micros()`.
 3. Al finalizar la señal de retorno (FALLING), la interrupción se dispara nuevamente para capturar el tiempo de finalización y calcular la diferencia en microsegundos, almacenando el resultado en una variable de tipo `volatile`.
-4. El procesamiento pesado (conversión matemática a centímetros) y las lecturas del resto de sensores (BH1750, DHT22, BMP180) se ejecutan de forma asíncrona dentro de la rutina principal del `superloop`. Esto nos permite realizar lecturas concurrentes y dinámicas en tiempo real sin requerir hilos ni tareas adicionales de FreeRTOS.
+4. El procesamiento pesado (conversión matemática a centímetros) y las lecturas del resto de sensores (BH1750, DHT22, BMP180) se ejecutan de forma asíncrona dentro de la rutina principal del `superloop`. Esto nos permite realizar lecturas concurrentes y dinámicas en tiempo real sin requerir hilos ni tareas adicionales de FreeRTOS, siguiendo patrones consolidados de sistemas embebidos de bajo consumo [[8]](10-Referencias-y-anexos#ref-8).
 
 ### Recuperación y Rearmado del Hardware
 
