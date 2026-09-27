@@ -58,3 +58,15 @@ A través de la integración de sensores de precisión, visualización local med
 
 ---
 <p align="center"><i>Universidad de la Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
+
+## Preguntas para completar la presentación del equipo
+
+- ¿Cómo identificamos esta versión del prototipo y qué evidencia muestra su funcionamiento?
+- ¿Qué variables medimos y dónde las mostramos?
+- ¿Qué necesidad concreta de Sabana Centro buscamos atender y qué fuentes la respaldan con citas IEEE?
+- ¿Qué hace ahora el ESP32 que no hacía en el primer corte?
+- ¿Qué resultado validamos y qué limitaciones conserva nuestro prototipo?
+- ¿Cuál es nuestro objetivo y qué pruebas mostrarán que lo cumplimos?
+- ¿Cuál es el enlace al repositorio de código y al video de validación?
+- ¿Nuestro video dura máximo cinco minutos, se reproduce desde Teams y nos muestra a todos con la cámara encendida?
+- ¿La arquitectura que presentamos refleja la decisión final de capturar ECHO con una ISR breve y procesar lo demás en el superloop, sin hilos ni tareas creados por el equipo?
