@@ -52,7 +52,7 @@ En este proyecto, las tecnologías de Inteligencia Artificial generativa se util
 
 Para garantizar la transparencia y la trazabilidad de los aportes individuales, el equipo mantuvo una bitácora detallada de su desarrollo. Como evidencia concreta de este trabajo colaborativo, se recopilaron capturas de las reuniones de planeación, el registro de asistencia a las sesiones de laboratorio y las minutas del grupo de coordinación táctica en WhatsApp.
 
-> **[Consultar el Registro de Reuniones y Control de Aportes](10-Referencias-y-anexos)**
+> **[Consultar el Registro de Reuniones y Control de Aportes](https://airtable.com/app8d8vPCEn8xKzxy/shrgU3V7RfcPSxctd)**
 
 ---
 <p align="center">
