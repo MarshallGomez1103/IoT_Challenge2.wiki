@@ -25,17 +25,9 @@ El desarrollo del WMS se rige por especificaciones técnicas que garantizan su v
 
 * **Despliegue "Plug and Play":** El dispositivo está diseñado para una instalación inmediata en los puntos críticos de suministro y almacenamiento. Su puesta en marcha requiere un esfuerzo técnico mínimo, permitiendo que las autoridades locales activen el monitoreo rápidamente sin necesidad de configuraciones de red complejas.
 * **Notificación "In-Situ":** La resiliencia comunitaria depende de la velocidad de reacción. El sistema integra alarmas físicas (sonoras/visuales) y una pantalla local que informan de manera instantánea a los habitantes de la zona sobre caídas críticas en los niveles de agua, sin depender de dispositivos móviles o acceso a internet.
-* **Tablero de Control Local y Seguro (Dashboard):** Para un análisis exhaustivo de estadísticas e históricos, el sistema aloja un servidor web embebido. Las autoridades pueden conectarse mediante credenciales seguras exclusivamente a la red Wi-Fi (WLAN) de la zona para auditar datos, revisar eventualidades y desactivar alarmas remotamente de forma segura.
+* **Tablero de Control Local y Seguro (Dashboard):** Para un análisis exhaustivo de estadísticas e históricos, el sistema aloja un servidor web embebido. Las autoridades pueden conectarse mediante credenciales seguras exclusivamente a la red Wi-Fi (WLAN) de la zona para auditar datos y revisar eventualidades.
 
----
 
-## Alcance de la Entrega
-
-Casi la totalidad de las especificaciones y restricciones técnicas de este proyecto se tomaron directamente del enunciado del reto provisto por el docente. No obstante, como equipo decidimos aportar valor agregado mediante el diseño estético de la carcasa, una interfaz del *Dashboard* web local amigable y la implementación de un *Login* seguro para la administración del dispositivo.
-
-Como trabajo futuro programado para el tercer corte, se tiene contemplada la implementación de un modelo de *TinyML* para análisis predictivo local en el ESP32, asegurando una evolución robusta y la modernización continua del sistema.
-
----
 
 ## Conectividad y Adquisición Concurrente de Datos
 
