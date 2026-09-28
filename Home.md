@@ -49,7 +49,7 @@ El ESP32 genera su propia red inalámbrica local (Access Point) o se conecta a l
 
 El diseño de software del WMS se estructuró para evitar la sobrecarga de procesamiento en el microcontrolador. Para capturar la señal de retorno (ECHO) del sensor ultrasónico HC-SR04, se implementó una Rutina de Servicio de Interrupción (ISR) breve que impide el bloqueo del microprocesador. El resto de las variables físicas y la gestión del servidor web local se procesan de forma secuencial dentro del bucle principal (`superloop`). Esto asegura la actualización de las variables en tiempo real sin requerir la creación de tareas o hilos concurrentes adicionales.
 
-Como limitación principal, el sistema opera exclusivamente bajo un entorno de red local cerrada (WLAN). La visualización y control del *Dashboard* solo están disponibles para dispositivos conectados a la red Wi-Fi del área de supervisión. El acceso global remoto está restringido debido a la ausencia de un broker MQTT u otros servicios en la nube en esta fase del proyecto.
+Como limitación principal, el sistema opera exclusivamente bajo un entorno de red local cerrada (WLAN). La visualización y control del *Dashboard* solo están disponibles para dispositivos conectados a la red Wi-Fi del área de supervisión. 
 
 ---
 
