@@ -7,7 +7,8 @@
 El diseño del dispositivo integra la captura de datos, el procesamiento local y la interfaz de usuario en un solo chasis centralizado (carcasa). A continuación, se presenta el modelo 3D del prototipo, ilustrando la ingeniería de diseño y la distribución estratégica de sus componentes para operar en exteriores:
 
 <p align="center">
-<img width="1376" height="768" alt="modelo 3d" src="https://github.com/user-attachments/assets/91a25c84-689a-4682-8b60-813d07a89c59" />
+<img width="1376" height="768" alt="Gemini_Generated_Image_anoxs6anoxs6anox" src="https://github.com/user-attachments/assets/f04b70ee-c7c7-4796-be5a-4e7c6da1556f" />
+
 </p>
 
 > *Nota: El renderizado 3D de esta carcasa fue conceptualizado con la asistencia de herramientas de Inteligencia Artificial Generativa de imágenes. Para conocer los detalles de los prompts y la validación de esta herramienta, consulte la [Página 9: Uso de inteligencia artificial](9-Uso-de-inteligencia-artificial).*
@@ -50,27 +51,42 @@ Para no saturar la CPU del ESP32 y evitar bloqueos, la carga de trabajo se divid
 *   **Ejecución en el Cliente (Navegador):** El dispositivo de la autoridad (celular o PC) recibe archivos livianos (HTML, CSS, JS). Es el procesador del *smartphone* o computador el encargado de consumir la API REST del ESP32 y renderizar la interfaz gráfica del *Dashboard*, liberando al microcontrolador de tareas visuales.
 
 ---
-
 ## Lógica de Fusión de Sensores: Índice de Riesgo (80/20)
 
-Para evaluar la amenaza de sequía, implementamos un algoritmo de fusión sensorial que genera un **Índice de Riesgo (IR)** normalizado (de 0% a 100%). Inspirados en la partición de datos comúnmente usada para entrenar modelos de Inteligencia Artificial (regla de Pareto 80/20), dividimos el peso de las variables para darle prioridad absoluta al vacío físico del agua:
+Para evaluar la amenaza de sequía, implementamos un algoritmo de fusión sensorial en el firmware que genera un **Índice de Riesgo (IR)** normalizado (de 0% a 100%). Inspirados en la partición de datos comúnmente usada para entrenar modelos de Inteligencia Artificial (regla de Pareto 80/20), dividimos el peso de las variables para darle prioridad absoluta a la medición física del agua, mientras el clima actúa como un acelerador del riesgo.
 
-$$IR = (0.80 \cdot N_{norm}) + (0.20 \cdot E_{norm})$$
+En el código (`actualizarFusion()`), esto se representa con la siguiente ecuación principal:
 
-*   **$N_{norm}$ (Deficiencia de Nivel - 80%):** Representa el vacío del reservorio medido por el HC-SR04. Es la variable crítica principal.
-*   **$E_{norm}$ (Índice Ambiental - 20%):** Es un sub-cálculo que agrupa el comportamiento de las anomalías climáticas (temperatura alta, radiación solar, presión atmosférica y baja humedad).
+$$RiesgoFusion = (0.80 \cdot RiesgoNivel) + (0.20 \cdot IndiceAmbiental)$$
+
+A continuación, detallamos cómo el código sub-calcula internamente cada uno de estos dos grandes bloques:
+
+### 1. Riesgo de Nivel (El 80% del peso total)
+Calculado mediante la función `calcularRiesgoNivel()`. El microcontrolador normaliza la distancia cruda obtenida por el HC-SR04 interpolando entre dos umbrales de calibración:
+*   **Nivel Operativo (0% de riesgo):** Distancia mínima al sensor (ej. 5.0 cm).
+*   **Nivel Crítico (100% de riesgo):** Distancia máxima permitida (ej. 15.0 cm). 
+Si el agua desciende acercándose al nivel crítico, este valor se dispara, aportando hasta 80 puntos al índice total.
+
+### 2. Índice Ambiental (El 20% del peso total)
+Calculado mediante la función `calcularIndiceAmbiental()`. Este 20% no es un valor plano, sino que internamente se **sub-calcula** fusionando cuatro variables meteorológicas normalizadas. A cada variable se le asignó un peso específico en el código (basado en referencias de impacto de evaporación):
+
+*   **Luz Relativa / Radiación ($w = 0.7474$):** Capturada por el LDR/BH1750. Es el factor climático que más acelera la evaporación.
+*   **Temperatura Alta ($w = 0.1479$):** Capturada por el DHT22.
+*   **Aire Seco ($w = 0.1026$):** Calculado a partir de la humedad relativa (DHT22). A menor humedad, mayor riesgo.
+*   **Presión Baja ($w = 0.0021$):** Capturada por el BMP180. Afecta marginalmente la tensión superficial del agua.
+
+$$IndiceAmbiental = (0.747 \cdot Luz) + (0.148 \cdot Temp) + (0.103 \cdot Sequedad) + (0.002 \cdot Presion)$$
 
 ### Clasificación de Alarmas (Tipo 1 y Tipo 2)
 
-Con base en este índice, el sistema categoriza la emergencia y mitiga falsos positivos (implementando un 5% de histéresis para compensar el oleaje del agua):
+Con base en el Índice de Riesgo (IR) fusionado final, el `superloop` categoriza la emergencia y mitiga falsos positivos (implementando una histéresis técnica para compensar variaciones por oleaje):
 
-*   **Alarma Tipo 2 (Advertencia / Preventiva):** Se activa cuando el $IR$ ronda el 70% o cuando el sistema detecta una tendencia sostenida de descenso, aunque aún no se haya cruzado el límite físico. 
-    *   *Acción:* LED en color ámbar/amarillo y *buzzer* intermitente.
-*   **Alarma Tipo 1 (Crítica):** Se activa cuando el nivel del agua cruza el umbral de seguridad físico preestablecido o cuando el $IR$ supera el 85%. Indica desabastecimiento inminente.
-    *   *Acción:* LED en color rojo y *buzzer* continuo (requiere desactivación manual o vía *Dashboard*).
+*   **Alarma Tipo 2 (Advertencia Preventiva):** Se activa cuando el riesgo fusionado ronda el **70%** o cuando el sistema detecta matemáticamente una velocidad de descenso acelerada (cm/min) que proyecta un desabastecimiento próximo. 
+    *   *Acción de Hardware:* LED en color ámbar/amarillo y *buzzer* intermitente.
+*   **Alarma Tipo 1 (Alarma Crítica):** Se activa cuando el nivel físico del agua cruza el umbral crítico de distancia, o cuando el riesgo fusionado supera el **85%** (límite de salida de histéresis). Indica desabastecimiento inminente.
+    *   *Acción de Hardware:* LED en color rojo y *buzzer* continuo (requiere ser silenciado manualmente vía botón físico o mediante el *Dashboard*).
 
----
-
+_____
 ## Modelo de Negocio (B2G) y Escalabilidad Industrial
 
 El WMS opera bajo un modelo **Business-to-Government (B2G)**, diseñado para crear alianzas con Alcaldías Municipales de Sabana Centro, la CAR y juntas de acueductos veredales.
