@@ -56,25 +56,7 @@ Cada respuesta generada por la IA fue rigurosamente auditada y contrastada por e
 
 La recomendación técnica más valiosa aplicada al prototipo real fue la sugerencia de declarar la variable que mide el tiempo del pin ECHO como `volatile unsigned long` en la ISR. El compilador de C++ tiende a optimizar variables que no se modifican dentro del flujo secuencial del `loop()`, lo que provocaba que la CPU ignorara las actualizaciones asíncronas de la interrupción. La aplicación de esta palabra clave (`volatile`) solucionó instantáneamente los errores de lectura de distancia a nivel de hardware, garantizando un sensado hídrico de alta precisión.
 
----
 
-## Checklist de Verificación de Requisitos
-
-*Utilice esta lista de control en la Wiki para auditar el cumplimiento del contenido de esta sección:*
-
-- [ ] ¿Qué asistencia de IA recibimos como equipo?
-- [ ] ¿Qué porcentaje aproximado de la escritura final recibió asistencia y cómo lo estimamos?
-- [ ] ¿Qué herramientas o modelos utilizamos y en qué fechas?
-- [ ] ¿Para qué tareas concretas los consultamos?
-- [ ] ¿Qué fragmentos de código, explicaciones, tablas o borradores recibieron asistencia?
-- [ ] ¿Qué revisamos, modificamos y asumimos como equipo?
-- [ ] ¿Qué enlaces a conversaciones agregamos o qué preguntas e instrucciones exactas transcribimos?
-- [ ] ¿Qué hojas de datos, pruebas, fuentes oficiales o mediciones usamos para revisar cada respuesta?
-- [ ] ¿Qué sugerencias descartamos y por qué?
-- [ ] ¿Qué recomendación aplicamos y dónde se observa en el firmware o la documentación?
-- [ ] ¿Cómo verificamos su efecto en el prototipo?
-
----
 *Nota: La bibliografía técnica detallada y todos los documentos de referencia se encuentran listados de forma exhaustiva en la [Página 10: Referencias y anexos](10-Referencias-y-anexos).*
 
 ---
