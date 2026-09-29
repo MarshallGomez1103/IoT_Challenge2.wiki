@@ -4,81 +4,87 @@
 
 ## Arquitectura General del Módulo Físico
 
-El diseño del dispositivo integra la captura de datos, el procesamiento y la interfaz de usuario en un solo chasis centralizado. A continuación, se presenta el modelo 3D del prototipo y la distribución estratégica de sus componentes:
+El diseño del dispositivo integra la captura de datos, el procesamiento local y la interfaz de usuario en un solo chasis centralizado (carcasa). A continuación, se presenta el modelo 3D del prototipo, ilustrando la ingeniería de diseño y la distribución estratégica de sus componentes para operar en exteriores:
 
 <p align="center">
 <img width="1376" height="768" alt="modelo 3d" src="https://github.com/user-attachments/assets/91a25c84-689a-4682-8b60-813d07a89c59" />
 </p>
 
-> *Nota: El renderizado 3D de esta carcasa fue conceptualizado con la asistencia de herramientas de Inteligencia Artificial Generativa. Para conocer los detalles de los prompts y la validación de esta herramienta, consulte la [Página 9: Uso de inteligencia artificial](9-Uso-de-inteligencia-artificial).*
+> *Nota: El renderizado 3D de esta carcasa fue conceptualizado con la asistencia de herramientas de Inteligencia Artificial Generativa de imágenes. Para conocer los detalles de los prompts y la validación de esta herramienta, consulte la [Página 9: Uso de inteligencia artificial](9-Uso-de-inteligencia-artificial).*
 
-### Desglose de la Interfaz y Sensores
-* **Interfaz Local:** Pantalla LCD superior y matriz de botones (*Push Buttons*) para navegación in-situ y desactivación manual de alarmas.
-* **Percepción Hidráulica:** Sensor ultrasónico (HC-SR04) orientado hacia la superficie del agua para el cálculo preciso del nivel.
-* **Percepción Meteorológica:** Sensor de luz superior y ranuras de ventilación laterales (*Vents*) para la captura de temperatura, humedad y presión atmosférica.
-* **Alertas Físicas:** *Buzzer* integrado para la emisión de alarmas sonoras inmediatas ante caídas críticas del nivel hídrico.
+### Desglose de la Interfaz y Sensores (Especificaciones Técnicas)
+
+Para esta segunda versión, optimizamos la cantidad de componentes, logrando un hardware más eficiente:
+
+*   **Interfaz Local (Control Unificado):** Pantalla [LCD 16x2 (I2C)](https://components101.com/displays/16x2-lcd-pinout-datasheet) acoplada a **un solo botón físico (*Push Button*)**. Se eliminó la matriz de botones anterior para simplificar la navegación in-situ, permitiendo alternar entre pantallas de datos y silenciar alarmas con un solo mando.
+*   **Percepción Hidráulica (Nivel):** Sensor ultrasónico [HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf). Ubicado en la parte inferior del chasis y orientado hacia la superficie del agua. Opera a 5V con un rango teórico de 2 a 400 cm, siendo el núcleo de nuestra medición de riesgo.
+*   **Percepción Meteorológica y Ambiental:** 
+    *   **Luz/Radiación:** Sensor [BH1750 (I2C)](https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf) ubicado en la parte superior para medir la intensidad lumínica y estimar la radiación solar.
+    *   **Clima:** Sensores [DHT22](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) (temperatura y humedad) y [BMP180](https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf) (presión atmosférica). Ubicados estratégicamente cerca de las ranuras de ventilación laterales (*Vents*) del chasis para evitar el encapsulamiento térmico.
+*   **Alertas Físicas:** Un *Buzzer* activo y un LED RGB integrados para emitir notificaciones visuales y sonoras inmediatas ante emergencias.
 
 ---
 
 ## Criterios de Diseño e Ingeniería
 
-Para garantizar la viabilidad del proyecto en el contexto de la crisis hídrica, el equipo estableció los siguientes criterios medibles:
+Para garantizar la viabilidad del proyecto, establecimos criterios medibles respaldados por estándares de ingeniería:
 
-1. **Costo de Producción:** El prototipo se diseñó bajo una estricta política de bajo costo, reutilizando materiales del corte anterior (maderas resistentes tratadas para la carcasa, cableado y ESP32) y adquiriendo únicamente los transductores estrictamente necesarios.
-2. **Precisión de Medida (Margen de Error < 5%):** Se estableció una tolerancia del 5% en la medición de nivel. Esta cifra no es arbitraria; el sensor HC-SR04 depende de la velocidad del sonido, la cual varía $0.6 \text{ m/s}$ por cada grado Celsius de cambio en el ambiente. Al operar en la intemperie (con variaciones térmicas entre $10^\circ\text{C}$ y $30^\circ\text{C}$), el 5% absorbe la desviación acústica sin comprometer la confiabilidad de la alerta de desabastecimiento.
-3. **Seguridad y Control:** Acceso restringido a la WLAN local, protegida mediante autenticación segura por *Login* en el *Dashboard* web, garantizando que solo autoridades locales auditen los datos.
+1.  **Diseño Basado en UML:** Toda la arquitectura de software y las interacciones de hardware fueron conceptualizadas previamente utilizando el Lenguaje Unificado de Modelado (UML). Esto nos permitió estructurar la lógica del `superloop` y la interrupción del sensor antes de escribir una sola línea de código, garantizando un desarrollo ordenado.
+2.  **Costo de Producción Ultrabajo:** El prototipo se construyó bajo una estricta política de economía circular. Al reciclar materiales de la primera versión (maderas tratadas, ESP32, cableado base), el costo total del dispositivo se redujo a aproximadamente **$90.000 COP** (aprox. **$22 USD**).
+3.  **Precisión de Medida (Margen de Error < 5%):** Tolerancia calculada matemáticamente. El sensor HC-SR04 depende de la velocidad del sonido, la cual varía en $0.6 \text{ m/s}$ por cada $1^\circ\text{C}$ de cambio. Al operar a la intemperie (entre $10^\circ\text{C}$ y $25^\circ\text{C}$), este margen del 5% absorbe la desviación acústica sin comprometer la fiabilidad.
+4.  **Seguridad WLAN:** El ESP32 funciona como un *Hotspot* cerrado. El acceso a los datos requiere estar en el rango físico de la red y superar una pantalla de *Login* con credenciales, asegurando que solo las autoridades auditen el sistema.
 
 ---
 
 ## Arquitectura de Software e Interfaces de Conexión
 
-El firmware del WMS se diseñó estructurando el código de manera modular para separar la adquisición de las funciones de red. 
+El firmware del WMS se diseñó estructurando el código de manera modular para separar la adquisición física de las funciones de red.
 
 > **[INSERTE AQUÍ: Diagrama UML de Componentes/Despliegue del Software]**
 
-### División de Carga (ESP32 vs. Cliente Web)
+### División de Carga Computacional (Edge Computing)
 
-Para no saturar la capacidad de procesamiento de la CPU del ESP32, la carga de trabajo se distribuyó estratégicamente:
+Para no saturar la CPU del ESP32 y evitar bloqueos, la carga de trabajo se dividió así:
 
-* **Ejecución en el ESP32 (Edge Computing):** Se encarga de la captura concurrente de los sensores (ECHO por interrupción asíncrona), el cálculo matemático de la fusión de datos, el almacenamiento en memoria RAM de un *buffer* con las últimas 20 lecturas históricas y la validación de credenciales (*Login*).
-* **Ejecución en el Cliente (Navegador Celular/PC):** El dispositivo del usuario recibe la estructura liviana de HTML, CSS y JavaScript. Es el procesador del celular o computador el encargado de renderizar los gráficos del *Dashboard* dinámicamente mediante peticiones REST asíncronas, liberando al ESP32 de tareas gráficas pesadas.
-
----
-
-## Lógica de Fusión de Sensores: Índice de Riesgo (IR)
-
-Para evaluar de forma integral la amenaza de sequía bajo el impacto del Fenómeno de El Niño, implementamos un algoritmo de fusión sensorial basado en modelos estándar de vulnerabilidad ambiental. Este algoritmo genera un único **Índice de Riesgo (IR)** normalizado entre 0 y 1:
-
-$$IR = (w_{nivel} \cdot N_{norm}) + (w_{temp} \cdot T_{norm}) + (w_{rad} \cdot R_{norm})$$
-
-Donde:
-* **$N_{norm}$ (Deficiencia de Nivel):** Representa el vacío del reservorio. Toma valor de 1 cuando el nivel del agua desciende por debajo del umbral de seguridad (20% de capacidad). Peso asignado: $w_{nivel} = 0.50$ (variable crítica principal).
-* **$T_{norm}$ (Anomalía Térmica):** Temperatura normalizada respecto al extremo de sequía regional ($35^\circ\text{C}$). Peso asignado: $w_{temp} = 0.25$.
-* **$R_{norm}$ (Radiación Normalizada):** Radiación solar capturada por el sensor BH1750, que representa el potencial de evaporación. Peso asignado: $w_{rad} = 0.25$.
-
-### Histéresis y Tratamiento de Lecturas Inválidas
-
-* **Histéresis (5%):** Para evitar que el *buzzer* y el LED de alarma oscilen (se activen y desactiven repetidamente) debido al oleaje superficial del agua, se implementó una zona de histéresis del 5% en la variable de nivel.
-* **Tratamiento de NaN (Lecturas Inválidas):** En caso de que un sensor falle o devuelva un valor nulo (`NaN`), el firmware ignora la lectura corrupta y mantiene el último valor válido registrado por hasta 3 ciclos de muestreo. Si la falla persiste, el sistema reporta el estado de "Sensor Error" en la LCD y el *Dashboard*, inhabilitando el disparo de la alarma acústica para evitar falsos positivos.
+*   **Ejecución en el ESP32 (Servidor):** Realiza el trabajo pesado de hardware. Maneja las interrupciones asíncronas del HC-SR04, ejecuta la matemática de fusión de sensores, guarda el historial en RAM y procesa la autenticación de red.
+*   **Ejecución en el Cliente (Navegador):** El dispositivo de la autoridad (celular o PC) recibe archivos livianos (HTML, CSS, JS). Es el procesador del *smartphone* o computador el encargado de consumir la API REST del ESP32 y renderizar la interfaz gráfica del *Dashboard*, liberando al microcontrolador de tareas visuales.
 
 ---
 
-## Modelo de Negocio (B2G) y Prototipado Físico
+## Lógica de Fusión de Sensores: Índice de Riesgo (80/20)
 
-El WMS opera bajo un modelo de negocio **Business-to-Government (B2G)**, enfocado en alianzas estratégicas con Alcaldías Municipales de Sabana Centro, la CAR (Corporación Autónoma Regional) e institutos ambientales locales.
+Para evaluar la amenaza de sequía, implementamos un algoritmo de fusión sensorial que genera un **Índice de Riesgo (IR)** normalizado (de 0% a 100%). Inspirados en la partición de datos comúnmente usada para entrenar modelos de Inteligencia Artificial (regla de Pareto 80/20), dividimos el peso de las variables para darle prioridad absoluta al vacío físico del agua:
 
-### Análisis de Costos y Escalabilidad
+$$IR = (0.80 \cdot N_{norm}) + (0.20 \cdot E_{norm})$$
 
-El costo de fabricación del prototipo funcional fue de aproximadamente **$120.000 COP** (aprox. **$30 USD**), logrando una reducción drástica gracias al reciclaje de componentes. 
+*   **$N_{norm}$ (Deficiencia de Nivel - 80%):** Representa el vacío del reservorio medido por el HC-SR04. Es la variable crítica principal.
+*   **$E_{norm}$ (Índice Ambiental - 20%):** Es un sub-cálculo que agrupa el comportamiento de las anomalías climáticas (temperatura alta, radiación solar, presión atmosférica y baja humedad).
 
-**Proyección de Escalabilidad Industrial:** Para un despliegue real en la intemperie, el chasis de madera de este prototipo se reemplazaría por un gabinete hermético de ABS con certificación IP65. El sensor ultrasónico tradicional se sustituiría por un transductor impermeable JSN-SR04T, y se incorporaría un panel solar de 5W con circuito de carga de baterías de litio, garantizando autonomía energética absoluta en zonas rurales sin acceso a la red eléctrica.
+### Clasificación de Alarmas (Tipo 1 y Tipo 2)
+
+Con base en este índice, el sistema categoriza la emergencia y mitiga falsos positivos (implementando un 5% de histéresis para compensar el oleaje del agua):
+
+*   **Alarma Tipo 2 (Advertencia / Preventiva):** Se activa cuando el $IR$ ronda el 70% o cuando el sistema detecta una tendencia sostenida de descenso, aunque aún no se haya cruzado el límite físico. 
+    *   *Acción:* LED en color ámbar/amarillo y *buzzer* intermitente.
+*   **Alarma Tipo 1 (Crítica):** Se activa cuando el nivel del agua cruza el umbral de seguridad físico preestablecido o cuando el $IR$ supera el 85%. Indica desabastecimiento inminente.
+    *   *Acción:* LED en color rojo y *buzzer* continuo (requiere desactivación manual o vía *Dashboard*).
+
+---
+
+## Modelo de Negocio (B2G) y Escalabilidad Industrial
+
+El WMS opera bajo un modelo **Business-to-Government (B2G)**, diseñado para crear alianzas con Alcaldías Municipales de Sabana Centro, la CAR y juntas de acueductos veredales.
+
+**De Prototipo a Industria:** Aunque el prototipo actual cumple su función a muy bajo costo ($90.000 COP), su escalabilidad para un despliegue masivo en la intemperie mantendría la misma lógica, pero sustituyendo los materiales físicos:
+1.  El chasis central se reemplazaría por un gabinete hermético de ABS con certificación **IP65**.
+2.  El HC-SR04 tradicional se sustituiría por un **JSN-SR04T** (transductor ultrasónico impermeable).
+3.  Se integraría un pequeño panel solar de 5W y un módulo de carga con baterías de litio 18650, garantizando una autonomía energética total sin depender de la red eléctrica municipal.
 
 ---
 *Nota: La bibliografía técnica detallada y todos los documentos de referencia se encuentran listados de forma exhaustiva en la [Página 10: Referencias y anexos](10-Referencias-y-anexos).*
 
 ---
 <p align="center">
- 
 <img width="80" height="80" alt="Unisabana" src="https://github.com/user-attachments/assets/6cd4a419-2970-403d-b483-f290d89dfa42" />
 </p>
 <p align="center"><i>Universidad de La Sabana - Facultad de Ingeniería - Internet de las Cosas (2026-2)</i></p>
