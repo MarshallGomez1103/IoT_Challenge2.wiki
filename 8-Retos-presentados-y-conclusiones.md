@@ -8,10 +8,7 @@ El desarrollo del **Water Monitoring System (WMS)** estuvo lleno de desafíos de
 
 ### Desafíos en el Hardware y Rearmado
 
-Al recuperar el ESP32 y los sensores del primer corte, nos enfrentamos a problemas de falsos contactos en la protoboard debido al desgaste físico previo. Además, durante el rearmado, el microcontrolador se bloqueaba intermitentemente al encenderse. 
-
-Identificamos que este comportamiento se debía a que estábamos utilizando el pin GPIO12 para el TRIGGER del sensor ultrasónico. El GPIO12 es un **pin de arranque (strapping pin)** en el ESP32; si se detecta en estado alto al iniciar el chip, altera el voltaje de la memoria flash interna y detiene el arranque. La solución consistió en remapear las señales hacia pines neutros de propósito general, garantizando un arranque seguro.
-
+Debido a que desde el primer corte no estuvimos doesarrollando el proyecto con materiales propios (sensores, cables y protoboard), tuvimos que rearmar todo el funcionamiento que ya teníamos anteriormente DE CERO, pero esta vez, sin utilizar una breadboard, sino el ESP32 Devkit 1. Fue un desafío porque tuvimos que rediseñar la disposición física de todos los componentes y su "envoltura", teniendo en cuenta su usabilidad.
 ### Optimización de la ISR y el Servidor Web
 
 *   **Bloqueos en la ISR:** En las primeras pruebas, el ESP32 sufría un reinicio crítico por pánico del procesador (`Guru Meditation Error`). Descubrimos que la interrupción del pin ECHO incluía operaciones aritméticas complejas y funciones de impresión por consola (`Serial.print`). Para solucionarlo, eliminamos todo el código pesado de la ISR, dejándola con la única función de capturar el tiempo en microsegundos y levantar una bandera de lectura rápida.
@@ -55,16 +52,6 @@ Para llevar el WMS del laboratorio a un despliegue real en campo, se proponen la
 
 ---
 
-## Checklist de Verificación de Requisitos
-
-- [ ] ¿Qué dificultades tuvimos al recuperar y rearmar las piezas prestadas?
-- [ ] ¿Qué problema encontramos en la ISR, Wi-Fi, de arranque o calibración y cómo lo resolvimos?
-- [ ] ¿Qué decisiones cambiamos a partir de la retroalimentación del docente?
-- [ ] ¿Qué requisitos dejamos verificados, parciales o pendientes?
-- [ ] ¿Qué evidencia concreta respalda cada afirmación que hacemos?
-- [ ] ¿Qué aprendimos sobre monitoreo hídrico, fusión y comunicación local?
-- [ ] ¿Qué muestran nuestros resultados sobre la utilidad del prototipo?
-- [ ] ¿Qué trabajo futuro proponemos para mejorar calibración, radiación o evaporación, conectividad, autonomía y despliegue en campo?
 
 ---
 *Nota: La bibliografía técnica detallada y todos los documentos de referencia se encuentran listados de forma exhaustiva en la [Página 10: Referencias y anexos](10-Referencias-y-anexos).*
