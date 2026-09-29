@@ -6,7 +6,6 @@
 
 A continuación, detallamos los roles de cada integrante del equipo, sus funciones y tareas, destacando un poco las habilidades individuales que cada uno aportó para alcanzar la solución final:
 
-> **[INSERTE AQUÍ: Fotografía clara del equipo trabajando en el laboratorio o ensamblando el prototipo físico]**
 
 ### David Jasub Sastre Arias | *Líder de Proyecto y Organizador*
 * **Gestión y Articulación:** Coordinó el cronograma del equipo, la programación de reuniones y el cumplimiento de las fechas de entrega.
