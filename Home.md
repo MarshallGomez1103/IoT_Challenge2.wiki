@@ -1,5 +1,5 @@
 # Water Monitoring System (WMSV2)
-> **Solución IoT de Bajo Costo para la Resiliencia Hídrica ante el Fenómeno de El Niño**
+> **Solución IoT de Bajo Costo para el Monitoreo Hídrico ante el Fenómeno de El Niño**
 
 ---
 
@@ -13,13 +13,13 @@
 
 ## Introducción y Contextualización del Problema
 
-El departamento de Cundinamarca y la Sabana de Bogotá atraviesan una situación crítica debido a la intensificación del Fenómeno de El Niño durante el año 2026 [[1]](10-Referencias-y-anexos#ref-1). La disminución severa de las precipitaciones y el aumento anómalo de las temperaturas han provocado un marcado descenso en los niveles de almacenamiento de los reservorios y embalses de la región, incrementando el riesgo de desabastecimiento crónico de agua potable y afectando el equilibrio ecológico [[2]](10-Referencias-y-anexos#ref-2), [[3]](10-Referencias-y-anexos#ref-3). 
+El departamento de Cundinamarca y, en general, toda la Sabana de Bogotá enfrentan un gran problema actualmente con el inicio del Fenómeno de El Niño. Como lo ha indicado el [Ministerio de Ambiente y Desarrollo Sostenible](https://www.minambiente.gov.co/fenomeno-de-el-nino/), los municipios, ríos y cuerpos de agua se están evaporando muy rápido, aumentando el riesgo de quedar sin abastecimiento.
 
-Para hacer frente a esta problemática se desarrolló el Water Monitoring System (WMS), una solución de hardware y software diseñada para el monitoreo de los cuerpos de agua en Colombia, con el fin de optimizar la gestión y el cuidado del recurso hídrico. 
+Por lo cual, se ha decidido crear el WMS (Water Monitoring System). Este es un sistema IoT de bajo costo que permite monitorear de forma precisa y rápida qué está pasando con el agua, a qué nivel está y su relación con temas de evaporación, para poder hacer frente a esta problemática.
 
-Esta versión (V2) representa una mejora estructural respecto a nuestro [prototipo del primer corte](https://github.com/MarshallGomez1103/IoT_Challenge1/wiki). Se propone un enfoque de hardware *plug-and-play*, corrigiendo las deficiencias de ensamblaje y movilidad de la versión anterior, e integrando un *dashboard* de control local. El sistema mantiene su objetivo funcional: medir el estado del agua y alertar sobre niveles críticos y condiciones atmosféricas que aceleren la evaporación, proporcionando métricas de bajo costo y fácil despliegue [[4]](10-Referencias-y-anexos#ref-4). Su valor reside en ofrecer a las comunidades rurales y autoridades locales datos en tiempo real para la toma de decisiones anticipadas sobre racionamiento y protección del recurso.
+Esta nueva versión (V2) es una evolución de nuestro [prototipo anterior](https://github.com/MarshallGomez1103/IoT_Challenge1/wiki). Modificamos su estructura para hacerla más compacta, mejorando su diseño físico bajo un enfoque *plug-and-play* de mucho más fácil uso. Adicionalmente, mantiene intacto su objetivo principal: ser un sistema que permita realizar estas mediciones clave para la protección del recurso hídrico.
 
-> **[INSERTE AQUÍ: Fotografía clara y bien iluminada del prototipo físico V2 ensamblado]**
+> **[INSERTE AQUÍ: Fotografía clara y bien iluminada del prototipo físico V2 funcionando]**
 
 ---
 
@@ -27,29 +27,30 @@ Esta versión (V2) representa una mejora estructural respecto a nuestro [prototi
 
 > **[INSERTE AQUÍ: Diagrama de bloques de alto nivel de la arquitectura de hardware]**
 
-Para responder a las exigencias del reto, el prototipo integra un conjunto específico de hardware que permite capturar múltiples variables ambientales y procesarlas localmente:
+Para poder cumplir con el objetivo, el prototipo integra varios dispositivos en su hardware que permiten llegar a las metas de esta medición. Las variables que medimos y las herramientas que utilizamos son:
 
-*   **Nivel del Agua:** Medido de forma continua a través del sensor ultrasónico HC-SR04, ideal para depósitos y reservorios.
-*   **Radiación Solar:** Capturada con el sensor BH1750, cuya viabilidad y justificación seran detalladas mas adelante.
-*   **Condiciones Meteorológicas:** El sensor DHT22 se encarga de recopilar temperatura y humedad relativa, mientras que el sensor BMP180 registra la presión atmosférica local.
-*   **Alertas In-Situ:** Un buzzer activo y un LED RGB actúan como sistemas de alarma física inmediata ante niveles críticos de sequía o variaciones térmicas extremas.
-*   **Visualización Local:** Los datos se despliegan directamente en una pantalla LCD 16X2. Mediante un botón físico acoplado al dispositivo, el operador puede alternar entre las diferentes vistas de las variables medidas de forma interactiva.
+*   **Nivel del Agua:** Monitoreado mediante el sensor ultrasónico HC-SR04.
+*   **Radiación Solar:** Medida a través del sensor BH1750.
+*   **Condiciones Meteorológicas:** Usamos el sensor DHT22 para temperatura y humedad, y el BMP180 para la presión atmosférica.
+*   **Alertas In-Situ:** Contamos con un buzzer y un LED RGB que emiten alarmas físicas inmediatas.
+*   **Visualización Local:** Los datos se muestran en una pantalla LCD 16X2 interactiva mediante un botón.
+*   **Dashboard Virtual:** Además, ahora contamos con un panel autoalojado en el ESP32 que permite visualizar toda la información de forma remota.
 
 ---
 
 ## Implementación del Servidor Web Embebido (ESP32)
 
-En el primer hito del proyecto, la placa ESP32 operaba únicamente como un nodo de adquisición de datos que mostraba la información de forma local en el módulo LCD. Para esta segunda entrega, el hardware ha sido reconfigurado para actuar como un servidor web embebido independiente. 
+Antes, el ESP32 actuaba como una sola placa de control para la adquisición de sensores. Ahora, el sistema genera su propio *hotspot* (Access Point) o se conecta a la red WLAN local que proporcione la entidad o alcaldía correspondiente. 
 
-El ESP32 genera su propia red inalámbrica local (Access Point) o se conecta a la WLAN local habilitada por la alcaldía. Al ingresar a esta red, los operadores autorizados pueden acceder a un *Dashboard* web interactivo. Para garantizar la seguridad de la información, el acceso está protegido mediante una pantalla de autenticación (Login). Desde este panel, es posible monitorear las métricas de manera remota dentro de la cobertura de la red, evaluar el comportamiento del sistema e incluso desactivar las alarmas físicas sin necesidad de realizar una inspección presencial en el punto de medición.
+Al lograr conectarse, el microcontrolador levanta un servidor web embebido (protegido con una pantalla de Login). A través de este portal, se pueden ver las distintas variables que recoge el sistema, monitorear el comportamiento en tiempo real e incluso desactivar las alarmas a distancia sin necesidad de ir hasta el punto de medición.
 
 ---
 
-## Arquitectura de Software y Limitaciones de la Solución
+## Arquitectura de Software y Limitaciones
 
-El diseño de software del WMS se estructuró para evitar la sobrecarga de procesamiento en el microcontrolador. Para capturar la señal de retorno (ECHO) del sensor ultrasónico HC-SR04, se implementó una Rutina de Servicio de Interrupción (ISR) breve que impide el bloqueo del microprocesador. El resto de las variables físicas y la gestión del servidor web local se procesan de forma secuencial dentro del bucle principal (`superloop`). Esto asegura la actualización de las variables en tiempo real sin requerir la creación de tareas o hilos concurrentes adicionales.
+El diseño de software se estructuró de forma que el procesador del ESP32 no se sobrecargue. Para capturar la señal de retorno (ECHO) del sensor ultrasónico, se implementaron Rutinas de Servicio de Interrupción (ISR) que impiden que el procesador se bloquee. 
 
-Como limitación principal, el sistema opera exclusivamente bajo un entorno de red local cerrada (WLAN). La visualización y control del *Dashboard* solo están disponibles para dispositivos conectados a la red Wi-Fi del área de supervisión. 
+El procesamiento restante se maneja ejecutando un `superloop`, asegurando así la actualización de todas las variables en tiempo real sin necesidad de recurrir a hilos concurrentes complejos. Como limitación principal, el centro de control y visualización web opera exclusivamente dentro de la red local (WLAN) en la que esté conectado el dispositivo.
 
 ---
 
@@ -69,6 +70,7 @@ Como limitación principal, el sistema opera exclusivamente bajo un entorno de r
 | **08** | **[Retos Presentados y Conclusiones](8-Retos-presentados-y-conclusiones)** | Lecciones aprendidas durante el desarrollo y trabajo futuro. |
 | **09** | **[Uso de Inteligencia Artificial](9-Uso-de-inteligencia-artificial)** | Declaración obligatoria de herramientas de IA, prompts y validación. |
 | **10** | **[Referencias y Anexos](10-Referencias-y-anexos)** | Código fuente documentado, enlaces de interés y bibliografía técnica. |
+
 ---
 
 <p align="center">
