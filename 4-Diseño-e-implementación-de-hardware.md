@@ -2,97 +2,110 @@
 
 ---
 
-## Arquitectura de Hardware y Esquemáticos
+## Arquitectura de Hardware y Evolución del Diseño
 
-Para documentar la interconexión física de los componentes, el equipo desarrolló múltiples iteraciones visuales antes del ensamblaje final.
+Para documentar la interconexión física de los componentes, el equipo desarrolló el hardware a través de un proceso iterativo, asegurando que cada conexión fuera estable antes de soldar o ensamblar la versión final:
 
-> **[INSERTE AQUÍ: Diagrama de Bloques y Despliegue UML]**  
-> *Representación macro de cómo el ESP32 se comunica con los periféricos de entrada (sensores) y salida (LCD, Buzzer, LED).*
+1.  **Ideación (Esquemático a Lápiz):** Todo comenzó con un boceto a mano alzada. Esta primera iteración nos permitió discutir en equipo cómo queríamos reestructurar el hardware de la versión anterior, definir la distribución de cargas en la protoboard y acordar qué pines del ESP32 serían los más adecuados para evitar interferencias.
+2.  **Validación Digital:** Una vez definida la idea, pasamos a simular el circuito para comprobar que no hubiese cortocircuitos o conflictos de voltaje.
+3.  **Diagrama UML:** Finalmente, formalizamos las entradas y salidas mediante un diagrama de despliegue para conectar el hardware con la arquitectura de software.
 
 > **[INSERTE AQUÍ: Esquemático a Lápiz - Primera Iteración]**  
-> *Boceto original de ingeniería que muestra el ruteo de pines, alimentación y distribución de cargas en la protoboard.*
+> *Boceto original de ingeniería que muestra el ruteo de pines inicial.*
 
-> **[INSERTE AQUÍ: Simulación en Proteus]**  
-> *Diagrama esquemático digital del circuito.*
+> **[INSERTE AQUÍ: Diagrama de Bloques y Despliegue UML]**  
+> *Representación formal de cómo el ESP32 se comunica con los periféricos de entrada (sensores) y salida (LCD, Buzzer, LED).*
 
 ---
 
 ## Catálogo de Componentes (Sensores y Actuadores)
 
-Para mantener el estándar de bajo costo garantizando la viabilidad del prototipo, se seleccionó la siguiente suite de componentes, centralizados por el microcontrolador **ESP32**:
+Para mantener el estándar de bajo costo, la suite de componentes centralizados por el microcontrolador **ESP32** se definió de la siguiente manera. 
 
-| Componente | Variable / Función | Descripción Técnica en el WMS |
-| :--- | :--- | :--- |
-| **HC-SR04** | **Nivel del Agua** | Sensor ultrasónico encargado de medir la distancia hacia la superficie del agua para el cálculo del nivel actual. |
-| **DHT22** | **Temp. y Humedad** | Sensor digital de precisión media-alta para capturar la temperatura ambiente y la humedad relativa. |
-| **BMP180** | **Presión Atmosférica** | Barómetro de alta precisión. (Durante pruebas de laboratorio, se encapsuló en un globo elástico para simular variaciones de presión). |
-| **LCD 16x2 + Botón** | **Visualización In-Situ** | Interfaz local. Un pulsador configurado mediante interrupciones permite al usuario alternar entre las variables medidas. |
-| **Buzzer + LED RGB** | **Alarma Local** | Sistema de notificación física. El *buzzer* emite alertas sonoras y el LED proporciona retroalimentación visual del nivel de riesgo. |
+*Nota de Ingeniería:* Inicialmente se planeó usar el sensor I2C BH1750 para la radiación solar, pero debido a problemas de disponibilidad y suministro, pivotamos hacia un **Fotorresistor (LDR)** analógico. Esta decisión nos permitió mantener el cronograma sin sacrificar la medición de la variable lumínica.
+
+| Componente | Variable | Descripción Técnica y Función en el Prototipo | Documentación |
+| :--- | :--- | :--- | :--- |
+| **HC-SR04** | **Nivel del Agua** | Sensor ultrasónico de 5V. Emite pulsos acústicos a 40 kHz. En nuestra maqueta, es el encargado de medir la distancia hacia la superficie del agua para calcular el porcentaje de vaciado del tanque. | [Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) |
+| **DHT11 / DHT22** | **Temp. y Humedad** | Sensor meteorológico digital. Utiliza un termistor y un sensor capacitivo de humedad. Vital para estimar la probabilidad de evaporación acelerada en la zona. | [Datasheet](https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf) |
+| **BMP180** | **Presión Atmosférica** | Barómetro digital de alta precisión operado por I2C. Detecta variaciones sutiles en el ambiente. *(En pruebas de laboratorio, se encapsuló en un globo para simular cambios de presión de forma manual).* | [Datasheet](https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf) |
+| **Fotorresistor (LDR)** | **Radiación / Luz** | Resistencia variable inducida por luz. Conectada a un pin analógico (ADC) del ESP32 para medir la intensidad lumínica (día/noche/nublado) como factor de evaporación. | [Datasheet](https://learn.adafruit.com/photocells/overview) |
+| **LCD 16x2 + Módulo I2C** | **Visualización In-Situ** | Pantalla de cristal líquido con un expansor PCF8574 que reduce los pines necesarios a solo dos (SDA y SCL). | [Referencia](https://components101.com/displays/16x2-lcd-pinout-datasheet) |
+| **Pulsador (Button)** | **Interacción** | Botón físico configurado con resistencia *Pull-Up* interna del ESP32. Permite al usuario alternar entre vistas de la LCD o silenciar alarmas. | N/A |
+| **Buzzer Activo + LED RGB** | **Alarma Local** | Sistema de notificación. El *buzzer* emite la alerta sonora, mientras el LED RGB usa modulación PWM para mostrar el color del riesgo (Verde, Ámbar o Rojo). | N/A |
 
 ---
 
 ## Mapeo de Pines y Conexiones del Montaje Real
 
-El conexionado del WMS se diseñó para equilibrar el consumo de corriente y evitar interferencias. A continuación, se detalla la matriz de conexiones eléctricas del prototipo funcional:
+El conexionado eléctrico del WMS se diseñó para equilibrar el consumo y asegurar lecturas limpias. 
 
-> **[INSERTE AQUÍ: Fotografía clara del conexionado real en la protoboard/PCB]**
+> **[INSERTE AQUÍ: Simulación en Proteus del Circuito Final]**  
+> *Diagrama esquemático digital validando las conexiones antes del montaje físico.*
 
-| Pin ESP32 | Señal | Componente | Alimentación | Observaciones / Configuración de Hardware |
+> **[INSERTE AQUÍ: Fotografía clara del conexionado real en la PCB/Carcasa]**
+
+| Pin ESP32 | Señal | Componente | Alimentación | Observaciones / Configuración |
 | :---: | :---: | :--- | :---: | :--- |
-| **GPIO21** | SDA | LCD 16x2, BMP180, BH1750 | 5V / 3.3V | Comparten el Bus I2C físico en paralelo. |
-| **GPIO22** | SCL | LCD 16x2, BMP180, BH1750 | 5V / 3.3V | Comparten el Bus I2C físico en paralelo. |
-| **GPIO12** | TRIGGER | Sensor Ultrasónico HC-SR04 | 5V | Pulso de disparo de 10 $\mu s$ generado desde el loop. |
-| **GPIO19** | ECHO | Sensor Ultrasónico HC-SR04 | 5V | **Protección con Divisor de Tensión** (R1=1kΩ, R2=2kΩ) para reducir la señal de 5V a 3.3V. |
-| **GPIO16** | Button | Pulsador de Visualización | 3.3V | Configurado con resistencia Pull-Up interna e interrupción. |
-| **GPIO4** | PWM | Buzzer Activo | 5V | Alarma sonora local para alertas críticas. |
-| **GPIO18** | Red | LED RGB (Cátodo Común) | 3.3V | Resistencia de protección de 220Ω en serie. |
-| **GPIO5** | Green | LED RGB (Cátodo Común) | 3.3V | Resistencia de protección de 220Ω en serie. |
-| **GPIO17** | Blue | LED RGB (Cátodo Común) | 3.3V | Resistencia de protección de 220Ω en serie. |
-| **GPIO27** | DATA | Sensor DHT22 | 3.3V | Resistencia Pull-Up externa de 4.7kΩ para estabilidad de señal. |
+| **GPIO21** | SDA | LCD 16x2, BMP180 | 5V / 3.3V | Comparten el Bus I2C físico en paralelo. |
+| **GPIO22** | SCL | LCD 16x2, BMP180 | 5V / 3.3V | Comparten el Bus I2C físico en paralelo. |
+| **GPIO18** | TRIGGER | Sensor HC-SR04 | 5V | Pulso de disparo de 10 $\mu s$ generado en el loop. |
+| **GPIO19** | ECHO | Sensor HC-SR04 | 5V | **Divisor de Tensión** (R1=1kΩ, R2=2kΩ) para protección. |
+| **GPIO27** | DATA | Sensor DHT11/22 | 3.3V | Lectura digital del sensor meteorológico. |
+| **GPIO34** | ADC | Fotorresistor (LDR) | 3.3V | Lectura analógica de la intensidad lumínica. |
+| **GPIO14** | Button | Pulsador | 3.3V | Resistencia *Pull-Up* interna; activa interrupción. |
+| **GPIO33** | Digital | Buzzer Activo | 5V | Activado en bajo (`LOW`) para emitir sonido. |
+| **GPIO25** | PWM | LED RGB (Rojo) | 3.3V | Cátodo común con resistencia de 220Ω. |
+| **GPIO26** | PWM | LED RGB (Verde) | 3.3V | Cátodo común con resistencia de 220Ω. |
+| **GPIO32** | PWM | LED RGB (Azul) | 3.3V | Cátodo común con resistencia de 220Ω. |
 
 ### Protección Eléctrica del GPIO19 (ECHO del HC-SR04)
 
-El sensor ultrasónico HC-SR04 opera con una alimentación obligatoria de 5V, por lo que su pin ECHO emite pulsos con ese mismo voltaje. Dado que los pines GPIO del ESP32 operan estrictamente a 3.3V, conectar el pin ECHO de forma directa dañaría irreversiblemente el microcontrolador. 
+El sensor HC-SR04 necesita 5V para funcionar, lo que significa que su pin ECHO devuelve pulsos a 5V. Como los pines del ESP32 solo soportan 3.3V, conectarlo directamente freiría el microcontrolador. 
 
-Para solucionar esto, se implementó un **divisor de tensión** intercalado en la línea de ECHO:
+Para solucionar esto, intercalamos un **divisor de tensión** sencillo en la línea de ECHO:
 
 $$\text{V}_{out} = \text{V}_{in} \cdot \frac{\text{R}_2}{\text{R}_1 + \text{R}_2} = 5\text{V} \cdot \frac{2\text{k}\Omega}{1\text{k}\Omega + 2\text{k}\Omega} \approx 3.33\text{V}$$
 
-Esta atenuación segura garantiza la integridad del pin GPIO19 sin distorsionar los flancos de subida y bajada del pulso.
+Esta atenuación protege al pin GPIO19 garantizando que lea los pulsos perfectamente sin sobrecargarse.
 
 ### Compartición del Bus I2C
 
-Tres periféricos comparten las mismas líneas físicas de SDA (GPIO21) y SCL (GPIO22) de forma concurrente, operando bajo direcciones de hardware únicas en el bus:
-* **LCD 16x2 (módulo PCF8574):** Dirección `0x27`.
-* **BMP180:** Dirección `0x77`.
-* **BH1750:** Dirección `0x23`.
+Gracias al protocolo I2C, la pantalla LCD (dirección `0x27`) y el barómetro BMP180 (dirección `0x77`) comparten los mismos dos cables físicos (GPIO21 y GPIO22) sin estorbarse, lo que nos ahorró mucho espacio y cableado en el diseño compacto.
 
 ---
 
 ## Calibración Experimental y Adquisición de Datos
 
-Durante las pruebas en un entorno controlado, se establecieron los límites físicos para correlacionar la distancia del sensor ultrasónico con la capacidad del tanque de almacenamiento simulado:
+Durante las pruebas, amarramos el algoritmo de código a las distancias físicas de nuestro contenedor de prueba. Ajustamos el LDR definiendo un rango de voltaje en los valores ADC (`3500` para oscuro, `600` para luz directa) para normalizar su lectura de 0 a 100%.
 
-* **Tanque Lleno (100%):** Distancia medida de **5 cm**.
-* **Nivel Crítico de Sequía (20%):** Distancia medida de **25 cm**.
+Para el nivel del agua, correlacionamos la distancia con la capacidad del tanque:
+*   **Tanque Lleno (100% de agua):** Distancia al sensor de **5 cm**.
+*   **Tanque Vacío / Nivel Crítico (0% de agua):** Distancia al sensor de **15 cm** (configurable según la profundidad del reservorio real).
 
-El cálculo matemático del nivel porcentual del agua se ejecuta dinámicamente según la siguiente ecuación:
+La ecuación dinámica que transforma los centímetros a un porcentaje de capacidad de agua comprensible es:
 
-$$\text{Nivel (\%)} = \frac{25 - \text{distancia}}{25 - 5} \times 100$$
+$$\text{Capacidad (\%)} = \frac{15 - \text{distancia}}{15 - 5} \times 100$$
 
-### Captura Ininterrumpida por ISR
+*Ejemplo: Si el sensor lee 10 cm, la ecuación resulta en `(15 - 10) / 10 * 100 = 50%` de agua restante.*
 
-Para medir la distancia sin bloquear la CPU del ESP32, la señal de ECHO se gestiona por interrupción en el pin GPIO19. En cada flanco de subida y bajada se ejecutan los siguientes pasos:
-1. Al detectar el flanco de subida (RISING), la ISR almacena el tiempo de inicio usando `micros()`.
-2. Al detectar el flanco de bajada (FALLING), calcula la diferencia de tiempo entre ambos flancos y levanta una bandera (`flag`) indicando que una nueva lectura está disponible.
-3. El bucle principal (`superloop`) detecta la bandera, calcula la distancia en centímetros y limpia la variable, asegurando que la ISR se ejecute en el menor tiempo posible.
+### Captura Ininterrumpida por ISR (Sensor Ultrasónico)
 
-### Consumo Eléctrico
+Para medir el nivel del agua sin usar la función `pulseIn()` (que pausa el procesador y arruina la conexión Wi-Fi del servidor), configuramos el pin ECHO (GPIO19) como una interrupción de cambio de estado (`CHANGE`). La lógica funciona así:
 
-El prototipo se alimenta a través de un cargador USB estándar de 5V y 2A conectado al puerto Micro-USB del ESP32. El consumo de corriente del sistema medido en laboratorio varía según el estado operativo:
-* **Estado Inactivo (Sensado básico):** ~85 mA.
-* **Transmisión de Red local (Dashboard activo):** ~120 mA.
-* **Estado de Alarma Crítica (Buzzer, LED RGB y LCD encendidos):** ~165 mA.
+1.  El código principal envía un pulso (TRIGGER) de 10 $\mu s$ y sigue trabajando.
+2.  Cuando la onda de sonido regresa, el pin ECHO cambia a estado ALTO. La interrupción se dispara, ve que es un flanco de subida, y guarda la estampa de tiempo actual (`micros()`).
+3.  Cuando el pulso ECHO termina y cambia a estado BAJO, la interrupción se vuelve a disparar. Calcula el tiempo transcurrido (ancho del pulso) y levanta una bandera booleana (`echoReady = true`).
+4.  El bucle principal (`superloop`) detecta esa bandera, calcula la distancia matemáticamente (`tiempo * 0.0343 / 2`), y resetea la interrupción. ¡Cero bloqueos en el procesador!
+
+### Consumo Eléctrico y Alimentación
+
+Respetando el criterio de diseño *Plug-and-Play*, el sistema no requiere fuentes de poder complejas ni protoboards anexas. Se alimenta de forma segura a través de un **cargador de pared estándar de 5V y 2A** (similar al de cualquier celular moderno), conectado directamente al puerto Micro-USB/USB-C del ESP32. 
+
+El consumo de corriente fue medido para garantizar que el cargador estuviera sobrado:
+*   **Estado Inactivo (Sensado básico):** ~85 mA.
+*   **Transmisión de Red local (Dashboard activo):** ~120 mA.
+*   **Estado de Alarma Crítica (Buzzer, LED RGB y LCD encendidos):** ~165 mA.
 
 ---
 *Nota: La bibliografía técnica detallada y todos los documentos de referencia se encuentran listados de forma exhaustiva en la [Página 10: Referencias y anexos](10-Referencias-y-anexos).*
