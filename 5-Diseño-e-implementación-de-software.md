@@ -83,7 +83,7 @@ El programa sigue un flujo lógico continuo que prioriza la seguridad. Si un com
 
 El ESP32 opera dentro de la red local. Al conectarse y acceder a la dirección IP del dispositivo, el operador visualiza el centro de control:
 
-*[INSERTE AQUÍ: Video demostrativo detallado navegando por el Dashboard interactivo y probando la interfaz]*
+
 
 *   **Dashboard Interactivo:** Desde el navegador del celular o PC, el sistema sirve una interfaz que carga los gráficos de nivel históricos, indicadores visuales de riesgo y las condiciones climáticas actuales extraídas de la ruta `/api/status`.
 *   **Silenciamiento de Alarma:** Ante una alerta crítica tipo 1, el buzzer sonará. mientras que por una tipo 2 no lo hara.
