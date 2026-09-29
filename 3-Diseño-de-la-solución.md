@@ -41,7 +41,6 @@ Para garantizar la viabilidad del proyecto, establecimos criterios medibles resp
 
 El firmware del WMS se diseñó estructurando el código de manera modular para separar la adquisición física de las funciones de red.
 
-> **[INSERTE AQUÍ: Diagrama UML de Componentes/Despliegue del Software]**
 
 ### División de Carga Computacional (Edge Computing)
 
