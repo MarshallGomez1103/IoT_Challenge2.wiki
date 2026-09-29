@@ -10,10 +10,8 @@ Para documentar la interconexión física de los componentes, el equipo desarrol
 2.  **Validación Digital:** Una vez definida la idea, pasamos a simular el circuito para comprobar que no hubiese cortocircuitos o conflictos de voltaje.
 3.  **Diagrama UML:** Finalmente, formalizamos las entradas y salidas mediante un diagrama de despliegue para conectar el hardware con la arquitectura de software.
 
-> **[INSERTE AQUÍ: Esquemático a Lápiz - Primera Iteración]**  
 > *Boceto original de ingeniería que muestra el ruteo de pines inicial.*
 
-> **[INSERTE AQUÍ: Diagrama de Bloques y Despliegue UML]**  
 > *Representación formal de cómo el ESP32 se comunica con los periféricos de entrada (sensores) y salida (LCD, Buzzer, LED).*
 
 ---
