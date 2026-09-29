@@ -38,15 +38,11 @@ El diseño del prototipo se enfrenta a limitaciones de infraestructura. Para gar
 
 ### Simulación de la WLAN Autorizada
 
-> **[INSERTE AQUÍ: Captura de pantalla de la interfaz del Dashboard web y la pantalla de Login]**
-
 Para simular de manera efectiva la red de área local inalámbrica (WLAN) de las autoridades sin depender de infraestructura externa, configuramos el ESP32 para operar como un **Punto de Acceso (Hotspot)** local sin conexión a internet. 
 
 Cualquier dispositivo móvil o computador se conecta de forma directa a esta red local segura generada por la placa. A través de este enlace, el equipo puede cargar la interfaz web, procesar la autenticación y acceder al tablero de control, garantizando que el tráfico de datos permanezca restringido a las inmediaciones físicas del hardware.
 
 ### Captura Eficiente de la Señal de Eco (ECHO) por Interrupción
-
-> **[INSERTE AQUÍ: Diagrama de flujo detallando la interacción entre la ISR y el superloop]**
 
 Con el fin de evitar el uso de funciones bloqueantes como `pulseIn()` (que detendrían la CPU e interrumpirían el flujo del servidor web local), implementamos la captura del sensor ultrasónico HC-SR04 utilizando **interrupciones por cambio de estado (CHANGE)** en el pin de ECHO:
 
