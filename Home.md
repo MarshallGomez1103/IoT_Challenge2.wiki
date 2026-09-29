@@ -19,13 +19,13 @@ Por lo cual, se ha decidido crear el WMS (Water Monitoring System). Este es un s
 
 Esta nueva versión (V2) es una evolución de nuestro [prototipo anterior](https://github.com/MarshallGomez1103/IoT_Challenge1/wiki). Modificamos su estructura para hacerla más compacta, mejorando su diseño físico bajo un enfoque *plug-and-play* de mucho más fácil uso. Adicionalmente, mantiene intacto su objetivo principal: ser un sistema que permita realizar estas mediciones clave para la protección del recurso hídrico.
 
-> **[INSERTE AQUÍ: Fotografía clara y bien iluminada del prototipo físico V2 funcionando]**
+> **[FOTICO DEL PROTOTIPO]**
 
 ---
 
 ## Desglose Técnico de Medición y Visualización
 
-> **[INSERTE AQUÍ: Diagrama de bloques de alto nivel de la arquitectura de hardware]**
+> **[DIAGRAMA UML]**
 
 Para poder cumplir con el objetivo, el prototipo integra varios dispositivos en su hardware que permiten llegar a las metas de esta medición. Las variables que medimos y las herramientas que utilizamos son:
 
